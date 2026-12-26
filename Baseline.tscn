@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cyxkq4weaq1rr"]
+
+[ext_resource type="PackedScene" uid="uid://cbs3wtw28eod5" path="res://Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://Props/TargetBean.tscn" id="2_target"]
+[ext_resource type="PackedScene" path="res://Props/Safe.tscn" id="3_safe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(100, 1, 100)
+
+[node name="Baseline" type="Node3D" unique_id=354039831]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1481236750]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2081266013]
+shape = SubResource("BoxShape_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=707771151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Player" parent="." unique_id=727982552 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="TargetBean" parent="." unique_id=1298739134 instance=ExtResource("2_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8)
+
+[node name="Safe" parent="." unique_id=567083878 instance=ExtResource("3_safe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 8)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=952944205]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1942418579]
+transform = Transform3D(0.5, -0.3, 0.8, 0, 0.9, 0.3, -0.8, 0.3, -0.4, 0, 10, 0)

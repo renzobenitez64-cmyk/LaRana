@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://wired_target"]
+
+[ext_resource type="Script" path="res://Systems/Props/TargetBean.gd" id="1_target"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bean"]
+radius = 0.5
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bean"]
+
+[node name="TargetBean" type="StaticBody3D"]
+script = ExtResource("1_target")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_bean")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_bean")
